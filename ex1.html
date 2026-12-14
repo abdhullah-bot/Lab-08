@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Change Background Colour</title>
+</head>
+<body>
+  <h1>Change Background Colour</h1>
+  <button id="redBtn">Red</button>
+  <button id="blueBtn">Blue</button>
+  <button id="greenBtn">Green</button>
+  <p id="result">Selected colour: None</p>
+
+  <script>
+    function changeColour(colour) {
+      document.body.style.backgroundColor = colour;
+      document.getElementById("result").textContent = "Selected colour: " + colour;
+    }
+    document.getElementById("redBtn").addEventListener("click", function () { changeColour("Red"); });
+    document.getElementById("blueBtn").addEventListener("click", function () { changeColour("Blue"); });
+    document.getElementById("greenBtn").addEventListener("click", function () { changeColour("Green"); });
+  </script>
+</body>
+</html>

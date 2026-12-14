@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Programme Selection</title>
+</head>
+<body>
+  <h1>Select a Programme</h1>
+  <select id="programme">
+    <option value="">-- Select Programme --</option>
+    <option value="FIA">Foundation in Arts (FIA)</option>
+    <option value="FIC">Foundation in Computing (FIC)</option>
+  </select>
+
+  <h2 id="progName"></h2>
+  <p id="progDesc"></p>
+
+  <script>
+    var descriptions = {
+      FIA: {
+        name: "Foundation in Arts (FIA)",
+        desc: "A pathway programme for students who want to continue to degrees in arts, humanities and social sciences."
+      },
+      FIC: {
+        name: "Foundation in Computing (FIC)",
+        desc: "A pathway programme for students who want to continue to degrees in computing, IT and related technology fields."
+      }
+    };
+    document.getElementById("programme").addEventListener("change", function () {
+      var v = this.value;
+      document.getElementById("progName").textContent = v ? descriptions[v].name : "";
+      document.getElementById("progDesc").textContent = v ? descriptions[v].desc : "";
+    });
+  </script>
+</body>
+</html>
